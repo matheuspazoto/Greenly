@@ -72,6 +72,7 @@ nav button.on{background:var(--ac);color:#111}
 .glass small{opacity:.75}.glass b{display:block;font-size:26px;font-weight:700;margin:2px 0 8px}
 .chipc{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px;font-size:12px;color:#fff}
 .chipc.pos{background:rgba(212,255,58,.3)}.chipc.neg{background:rgba(255,90,90,.4)}
+.cc-in.foto,.dethero.foto{background:radial-gradient(circle at var(--mx,25%) var(--my,15%),rgba(255,255,255,.22),transparent 45%),linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65)),var(--img) center/cover}
 .cc.nova .cc-in{background:var(--card);border:2px dashed #333;box-shadow:none;align-items:center;justify-content:center;color:var(--mu)}
 .dethero{position:relative;overflow:hidden;border-radius:30px;padding:20px;margin:14px 0;color:#fff;animation:in .45s both;
  background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.3),transparent 45%),linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 30%,#000) 85%)}
@@ -422,7 +423,7 @@ function abreCasa(id){casaAberta=id;casaMes=hoje().slice(0,7);document.querySele
 function renderCasas(){const det=!!casaAberta&&!!casa(casaAberta);$('casasHome').hidden=det;$('casaDet').hidden=!det;if(det)return renderCasaDet();
  const m=hoje().slice(0,7);
  $('car').innerHTML=D.casas.map(c=>{const sc=saldoCasa(c.id),lm=D.bets.filter(b=>b.casa===c.id&&resolvida(b)&&dataRef(b).startsWith(m)).reduce((a,b)=>a+lucro(b),0),ab=D.bets.filter(b=>b.casa===c.id&&b.status==='pend').length;
-  return`<div class="cc" style="--c:${casaCor(c.id)}" onclick="abreCasa('${c.id}')"><div class="cc-in"><div class="orb"></div><div class="orb o2"></div>
+  return`<div class="cc" style="--c:${casaCor(c.id)}" onclick="abreCasa('${c.id}')"><div class="cc-in${c.fundo?' foto':''}" ${c.fundo?`style="--img:url('${c.fundo}')"`:''}><div class="orb"></div><div class="orb o2"></div>
   ${c.logo?`<img src="${esc(c.logo)}" class="logo" alt="">`:`<div class="nm">${esc(c.nome)}</div>`}
   <div class="glass"><small>Saldo</small><b>${brl(sc.saldo)}</b><div class="row"><span class="chipc ${cls(lm)}">${sg(lm)} no mês</span><span class="chipc">${ab} em aberto</span></div></div></div></div>`}).join('')+
   `<div class="cc nova" onclick="novaCasa()"><div class="cc-in"><i class="ti ti-plus" style="font-size:52px"></i><div style="margin-top:10px">Nova casa</div></div></div>`;
@@ -445,7 +446,7 @@ function renderCasaDet(){const c=casa(casaAberta),cor=casaCor(c.id),sc=saldoCasa
  const bon=D.bonus.filter(b=>b.casa===c.id&&!b.usado);
  $('casaDet').innerHTML=`
  <div class="row sb"><button class="ic" onclick="casaAberta=null;render()" aria-label="Voltar"><i class="ti ti-arrow-left"></i></button><input type="month" value="${casaMes}" onchange="casaMes=this.value;renderCasas()" style="width:auto"></div>
- <div class="dethero" style="--c:${cor}"><div class="orb"></div>${c.logo?`<img src="${esc(c.logo)}" class="logo" style="margin:0 0 12px;max-height:70px" alt="">`:`<div class="nm">${esc(c.nome)}</div>`}
+<div class="dethero${c.fundo?' foto':''}" style="--c:${cor}${c.fundo?`;--img:url('${c.fundo}')`:''}"><div class="orb"></div>${c.logo?`<img src="${esc(c.logo)}" class="logo" style="margin:0 0 12px;max-height:70px" alt="">`:`<div class="nm">${esc(c.nome)}</div>`}
   <small style="opacity:.8">Saldo</small><b>${brl(sc.saldo)}</b>
   <div class="row"><span class="chipc ${cls(st.l)}">${sg(st.l)} em ${mn}</span><span class="chipc">ROI ${fmtP(st.roi)}</span><span class="chipc">Acerto ${fmtP(st.ac)}</span></div></div>
  <h2>Apostas de ${mn}</h2>
@@ -466,12 +467,15 @@ function renderCasaDet(){const c=casa(casaAberta),cor=casaCor(c.id),sc=saldoCasa
   <label>Nome</label><input value="${esc(c.nome)}" onchange="editCasa('nome',this.value)">
   <label>Cor</label><input type="color" value="${cor}" onchange="editCasa('cor',this.value)">
   <label>Logo (imagem sua, fica só neste aparelho)</label><input type="file" accept="image/*" onchange="logoCasa(this)">
-  <div class="row" style="margin-top:10px">${c.logo?`<button onclick="editCasa('logo','')">Remover logo</button>`:''}<button onclick="excluirCasa()" style="color:var(--rd)">Excluir casa</button></div></details>
+  <label>Foto de fundo</label><input type="file" accept="image/*" onchange="fundoCasa(this)">
+  <div class="row" style="margin-top:10px">${c.logo?`<button onclick="editCasa('logo','')">Remover logo</button>`:''}${c.fundo?`<button onclick="editCasa('fundo','')">Remover fundo</button>`:''}}<button onclick="excluirCasa()" style="color:var(--rd)">Excluir casa</button></div></details>
  <button class="fabmini" onclick="novaAposta('${c.id}')" aria-label="Adicionar aposta nesta casa"><i class="ti ti-plus"></i></button>`}
 function confere(v){casa(casaAberta).real=v;salvar();render()}
 function editCasa(k,v){const c=casa(casaAberta);if(k==='nome'&&!v.trim())return;c[k]=k==='nome'?v.trim():v;salvar();render()}
 function logoCasa(inp){const f=inp.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,300/Math.max(img.width,img.height)),cv=document.createElement('canvas');
  cv.width=img.width*s;cv.height=img.height*s;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);editCasa('logo',cv.toDataURL('image/png'));URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)}
+function fundoCasa(inp){const f=inp.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+ cv.width=img.width*s;cv.height=img.height*s;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);editCasa('fundo',cv.toDataURL('image/jpeg',.8));URL.revokeObjectURL(img.src);toast('Fundo atualizado')};img.src=URL.createObjectURL(f)}
 function excluirCasa(){const id=casaAberta;if(D.bets.some(b=>b.casa===id)||D.movs.some(m=>m.casa===id))return alert('Essa casa tem apostas ou movimentações e não pode ser excluída.');
  if(confirm('Excluir casa?')){D.casas=D.casas.filter(c=>c.id!==id);casaAberta=null;salvar();render()}}
 function addMov(){const v=pn($('dValor').value),t=$('dTipo').value,d=$('dData').value||hoje();if(!(v>0))return alert('Informe um valor.');
