@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<title>Greenly</title>
+<style>
+:root{--bg:#121212;--card:#1c1c1c;--card2:#252525;--tx:#f5f5f5;--mu:#8a8a8a;--bd:#2e2e2e;--ac:#d4ff3a;--gr:#d4ff3a;--rd:#ff5a5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:110px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{padding:16px 16px 0;max-width:560px;margin:auto}
+h2{font-size:16px;font-weight:600;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ttl{font-size:30px;font-weight:300;font-style:italic;line-height:1.15;letter-spacing:-.6px;margin:14px 0 18px}
+.ttl b{font-weight:700}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sb{justify-content:space-between}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-bottom:12px;animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+.mu{color:var(--mu);font-size:13px}.pos{color:var(--gr)}.neg{color:var(--rd)}
+input,select{font:inherit;font-size:15px;color:var(--tx);background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:11px 13px;width:100%;outline:none;transition:border-color .2s;color-scheme:dark}
+input:focus,select:focus{border-color:var(--ac)}
+input[type=color]{padding:2px;height:42px;width:56px}
+label{font-size:12px;color:var(--mu);display:block;margin:8px 0 4px}
+button{font:inherit;font-size:14px;cursor:pointer;color:var(--tx);background:var(--card2);border:1px solid var(--bd);border-radius:99px;padding:9px 15px;transition:transform .15s,background .2s}
+button:active{transform:scale(.94)}
+.pri{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+.wide{width:100%;padding:15px;font-size:16px;border-radius:18px;margin-top:8px}
+.ic{width:44px;height:44px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:20px;background:transparent;border:1px solid var(--bd);cursor:pointer;color:var(--tx);margin:0}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin:8px 0;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;background:var(--card)}
+.pill.on{border-color:var(--ac);color:var(--ac)}
+.cd{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.tg{margin:0;display:inline-block}.tg input{display:none}
+.tg span{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:8px 14px;font-size:14px;color:var(--tx);background:var(--card);cursor:pointer;transition:all .2s;white-space:nowrap}
+.tg input:checked+span{background:var(--ac);color:#111;border-color:var(--ac)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kpi{background:var(--card);border-radius:18px;padding:11px;animation:in .45s both}
+.kpi small{color:var(--mu);font-size:11px}.kpi b{display:block;font-size:15px;font-weight:600;margin-top:3px}
+.conta{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.conta:last-child{border-bottom:0}.conta small{font-size:12px}
+.bet{background:var(--card2);border-radius:20px;padding:14px;margin-bottom:10px;animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+#casaDet>.bet{background:var(--card)}
+.bet b{font-weight:600}
+.sl{margin:10px 0;font-size:14px;line-height:1.65}
+.st{font-size:12px;border-radius:99px;padding:3px 10px;background:var(--bg)}
+.st.g{background:var(--ac);color:#111}.st.r{background:rgba(255,90,90,.15);color:var(--rd)}.st.p{color:var(--mu)}
+.rs{display:inline-block;width:18px;text-align:center}.rs.g{color:var(--gr)}.rs.r{color:var(--rd)}
+.acts{margin-top:10px}.acts select{width:auto;padding:8px 10px;font-size:13px}.acts button{padding:7px 12px;font-size:13px}
+nav{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(36,36,36,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:99px;display:flex;gap:4px;padding:7px;z-index:20}
+nav button{width:50px;height:50px;border-radius:50%;padding:0;border:0;background:transparent;color:#777;font-size:21px;display:flex;align-items:center;justify-content:center}
+nav button.on{background:var(--ac);color:#111}
+.tab{display:none}.tab.on{display:block}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 11% 34px;margin:0 -16px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 78%;scroll-snap-align:center;height:450px;transition:opacity .2s;cursor:pointer;will-change:transform}
+.cc-in{position:relative;height:100%;border-radius:34px;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+ background:radial-gradient(circle at var(--mx,25%) var(--my,15%),rgba(255,255,255,.38),transparent 45%),linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 30%,#000) 80%);
+ box-shadow:0 30px 60px -22px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s ease-out}
+.orb{position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.13);top:-70px;right:-80px;animation:fl 7s ease-in-out infinite}
+.orb.o2{width:150px;height:150px;bottom:110px;left:-60px;top:auto;right:auto;background:rgba(0,0,0,.2);animation-delay:-3s}
+.nm{position:relative;font-size:52px;font-weight:800;font-style:italic;line-height:.95;letter-spacing:-2px;color:#fff;word-break:break-word;margin-top:26px;
+ text-shadow:0 1px 0 rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.18),0 4px 0 rgba(0,0,0,.18),0 5px 0 rgba(0,0,0,.18),0 16px 26px rgba(0,0,0,.4);animation:fl 5s ease-in-out infinite}
+.logo{position:relative;max-width:80%;max-height:150px;margin-top:26px;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4));animation:fl 5s ease-in-out infinite}
+.glass{position:relative;background:rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:14px;color:#fff}
+.glass small{opacity:.75}.glass b{display:block;font-size:26px;font-weight:700;margin:2px 0 8px}
+.chipc{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px;font-size:12px;color:#fff}
+.chipc.pos{background:rgba(212,255,58,.3)}.chipc.neg{background:rgba(255,90,90,.4)}
+.cc.nova .cc-in{background:var(--card);border:2px dashed #333;box-shadow:none;align-items:center;justify-content:center;color:var(--mu)}
+.dethero{position:relative;overflow:hidden;border-radius:30px;padding:20px;margin:14px 0;color:#fff;animation:in .45s both;
+ background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.3),transparent 45%),linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 30%,#000) 85%)}
+.dethero .nm{font-size:40px;margin:0 0 14px}.dethero b{display:block;font-size:30px;font-weight:700;margin:2px 0 10px}
+.fabmini{position:fixed;right:20px;bottom:calc(98px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:16px;padding:0;background:var(--ac);color:#111;border:0;font-size:24px;display:flex;align-items:center;justify-content:center;z-index:15;box-shadow:0 10px 30px rgba(212,255,58,.3)}
+.slot{background:var(--ac);color:#111;border-radius:28px;padding:16px;margin-bottom:14px;animation:in .5s both}
+.slot .jg{background:rgba(0,0,0,.08)}.slot .mu{color:#333}
+.jg{background:var(--card2);border-radius:18px;padding:12px;margin-top:8px}
+.jg.dup{background:#111;color:#f5f5f5;box-shadow:0 0 0 2px var(--ac)}.slot .jg.dup .mu{color:#aaa}
+.badge{background:var(--ac);color:#111;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.ap{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px;flex-wrap:wrap}
+.mk{margin-left:auto;display:flex;gap:4px}.mk button{padding:3px 11px;font-size:13px}
+.bar{height:6px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .6s}
+#sheet .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+#sheet .sh{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;background:var(--card);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:31;max-width:560px;margin:auto}
+#sheet.open .ov{opacity:1;pointer-events:auto}#sheet.open .sh{transform:none}
+.handle{width:40px;height:5px;background:#3a3a3a;border-radius:9px;margin:0 auto 14px}
+.bigs{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:6px}
+.big{background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;font-size:36px;font-weight:700;padding:4px 0}
+.ret{display:flex;justify-content:space-between;align-items:baseline;background:var(--card2);border-radius:16px;padding:12px 14px;margin:6px 0 10px}.ret b{font-size:20px;color:var(--ac)}
+.sel{background:var(--card2);border-radius:18px;padding:12px;margin:8px 0;display:grid;gap:8px}
+.sel input,.sel select{background:var(--card)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 4px;border-bottom:1px solid var(--bd);text-align:left;font-weight:400}th{color:var(--mu)}
+.alerta{background:#2a2510;color:#ffd666;padding:11px 14px;border-radius:16px;margin-bottom:8px;font-size:13px}
+.alerta button{padding:4px 10px;font-size:12px;margin-left:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.cal div{padding:6px 2px;border-radius:12px;text-align:center;font-size:11px;background:var(--card2);min-height:46px}
+pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:16px;font-size:14px;margin:0 0 10px;font-family:ui-monospace,monospace;line-height:1.6}
+details summary{cursor:pointer;font-weight:600;font-size:15px}
+#lock{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:99;padding:30px}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ac);color:#111;padding:10px 18px;border-radius:99px;font-weight:600;z-index:60;animation:drop .35s both;white-space:nowrap}
+.scroll{overflow-x:auto}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<div id="lock" hidden>
+  <div class="ttl" style="text-align:center">Greenly</b></div>
+  <input id="pinIn" type="password" inputmode="numeric" placeholder="PIN" style="max-width:220px;text-align:center" onkeydown="if(event.key==='Enter')desbloquear()">
+  <button class="pri" onclick="desbloquear()">Entrar</button>
+  <span id="pinErr" class="neg"></span>
+</div>
+
+<main>
+<div class="top">
+  <div><div class="mu" id="saud">Olá</div><b style="font-weight:600">Sua banca</b></div>
+  <button class="ic" onclick="aba('config')" aria-label="Ajustes"><i class="ti ti-settings"></i></button>
+</div>
+<div id="alertas"></div>
+
+<section id="t-inicio" class="tab on">
+  <div class="pills" id="perP"></div>
+  <div class="ttl">Você tem <b id="sdv">R$ 0,00</b><br><span id="sdm" style="font-size:22px"></span></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h2>Por conta</h2><div id="contas"></div></div>
+  <div class="card"><h2>Evolução do lucro</h2><canvas id="chBanca" height="170"></canvas></div>
+  <div class="card">
+    <h2>Todas as apostas</h2>
+    <input id="busca" placeholder="Buscar time, jogo, mercado, casa" oninput="lim=30;renderTodas()">
+    <div class="pills" id="lStatusP"></div>
+    <div id="todas"></div>
+  </div>
+</section>
+
+<section id="t-casas" class="tab">
+  <div id="casasHome">
+    <div class="ttl">Suas <b>casas</b></div>
+    <div class="car" id="car"></div>
+    <p class="mu" style="text-align:center;margin-top:-18px">Arraste para o lado · toque para abrir</p>
+  </div>
+  <div id="casaDet" hidden></div>
+</section>
+
+<section id="t-jogos" class="tab">
+  <div class="ttl">Próximos <b>jogos</b></div>
+  <div id="jogos"></div>
+</section>
+
+<section id="t-stats" class="tab">
+  <div class="ttl">Suas <b>estatísticas</b></div>
+  <details class="card">
+    <summary>Filtros</summary>
+    <div id="aCasas" class="pills" style="flex-wrap:wrap"></div>
+    <div class="grid">
+      <div><label>Esporte</label><select id="aEsp"></select></div>
+      <div><label>Competição</label><select id="aComp"></select></div>
+      <div><label>Mercado</label><select id="aMerc"></select></div>
+      <div><label>Tipo</label><select id="aTipo"><option value="">Todos</option><option value="simples">Simples</option><option value="multipla">Múltipla</option></select></div>
+      <div><label>Odd mínima</label><input id="aOmin" inputmode="decimal"></div>
+      <div><label>Odd máxima</label><input id="aOmax" inputmode="decimal"></div>
+      <div><label>Dia da semana</label><select id="aDia"></select></div>
+      <div><label>Momento</label><select id="aVivo"><option value="">Todos</option><option value="1">Ao vivo</option><option value="0">Pré-jogo</option></select></div>
+      <div><label>De</label><input id="aDe" type="date"></div>
+      <div><label>Até</label><input id="aAte" type="date"></div>
+    </div>
+  </details>
+  <div class="kpis" id="aKpis"></div>
+  <div class="card">
+    <h2>Analyzer</h2>
+    <select id="aGrupo">
+      <option value="casa">Por casa</option><option value="esporte">Por esporte</option><option value="comp">Por competição</option>
+      <option value="mercado">Por mercado</option><option value="faixa">Por faixa de odd</option><option value="dia">Por dia da semana</option>
+      <option value="vivo">Ao vivo x pré-jogo</option><option value="tipo">Simples x múltipla</option><option value="mes">Por mês</option>
+    </select>
+    <div id="aTab" class="scroll" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><div id="aTimes" class="scroll"></div></div>
+  <div class="card">
+    <h2>Calculadora de múltipla</h2>
+    <input id="cOdds" placeholder="Odds separadas por espaço: 1.50 1.80 2.10" oninput="calc()">
+    <input id="cStake" inputmode="decimal" placeholder="Stake (R$)" oninput="calc()" style="margin-top:8px">
+    <p id="cRes"></p>
+  </div>
+</section>
+
+<section id="t-mes" class="tab">
+  <div class="ttl">Seus <b>meses</b></div>
+  <div class="card">
+    <h2>Fechar mês</h2>
+    <div class="row"><input type="month" id="fMes" style="flex:1"><button class="pri" onclick="fecharMes()">Fechar</button></div>
+    <p class="mu">Gera o resumo e salva. Se lançar algo depois, toque em "Atualizar".</p>
+  </div>
+  <div class="card"><h2>Mês atual (parcial)</h2><pre id="parcial"></pre></div>
+  <div id="listaFech"></div>
+  <div class="card"><h2>Resumo anual por casa</h2><select id="anoSel" onchange="renderAno()"></select><div id="anoTab" class="scroll" style="margin-top:8px"></div></div>
+  <div class="card"><h2>Calendário</h2><input type="month" id="calMes" onchange="renderCal()"><div class="cal" id="cal"></div><p id="calTot" class="mu"></p></div>
+</section>
+
+<section id="t-config" class="tab">
+  <div class="ttl"><b>Ajustes</b></div>
+  <div class="card">
+    <h2>Controle</h2>
+    <label>Limite de depósitos por mês (R$, 0 = sem limite)</label>
+    <input id="cLim" inputmode="decimal">
+    <button onclick="salvarCfg()" style="margin-top:8px">Salvar</button>
+  </div>
+  <div class="card">
+    <h2>Favoritos (separados por vírgula)</h2>
+    <label>Esportes</label><input id="cEsp">
+    <label>Competições</label><input id="cComp">
+    <label>Mercados</label><input id="cMerc">
+    <button onclick="salvarCfg()" style="margin-top:8px">Salvar</button>
+  </div>
+  <div class="card">
+    <h2>PIN</h2>
+    <input id="cPin" type="password" inputmode="numeric" placeholder="Novo PIN (vazio desativa)">
+    <button onclick="salvarPin()" style="margin-top:8px">Salvar PIN</button>
+    <p class="mu">O PIN impede que outra pessoa abra o app, mas não criptografa os dados.</p>
+  </div>
+  <div class="card">
+    <h2>Backup</h2>
+    <div class="row"><button class="pri" onclick="exportar()">Baixar backup</button><button onclick="exportarCSV()">Exportar CSV</button></div>
+    <label>Restaurar backup</label><input type="file" accept=".json,application/json" onchange="importar(this)">
+    <p class="mu" id="ultBk"></p>
+    <button onclick="apagarTudo()" style="color:var(--rd)">Apagar todos os dados</button>
+  </div>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-t="inicio" class="on" aria-label="Início"><i class="ti ti-home"></i></button>
+  <button data-t="casas" aria-label="Casas"><i class="ti ti-building-bank"></i></button>
+  <button data-t="jogos" aria-label="Próximos jogos"><i class="ti ti-ball-football"></i></button>
+  <button data-t="stats" aria-label="Estatísticas"><i class="ti ti-chart-donut-3"></i></button>
+  <button data-t="mes" aria-label="Meses"><i class="ti ti-calendar-stats"></i></button>
+</nav>
+
+<div id="sheet"><div class="ov" onclick="fechaSheet()"></div><div class="sh">
+  <div class="handle"></div>
+  <div class="row sb"><h2 id="fTitulo" style="margin:0">Nova aposta</h2>
+    <label class="ic" style="margin:0" aria-label="Ler por foto"><i class="ti ti-camera"></i><input type="file" id="foto" accept="image/*" onchange="lerFoto(this)" hidden></label></div>
+  <p id="ocrStatus" class="mu" hidden></p>
+  <details id="ocrBox" hidden><summary class="mu">Ver texto lido</summary><pre id="ocrTxt"></pre></details>
+  <input type="hidden" id="fId"><input type="hidden" id="fCasa"><input type="hidden" id="fTipo" value="simples">
+  <div class="pills" id="fCasaP"></div>
+  <div class="pills" id="fTipoP"></div>
+  <div class="bigs">
+    <div><label>Stake (R$)</label><input id="fStake" class="big" inputmode="decimal" placeholder="0,00" oninput="recalcOdd()"></div>
+    <div><label>Odd</label><input id="fOdd" class="big" inputmode="decimal" placeholder="1,00" oninput="recalcOdd()"></div>
+  </div>
+  <div class="pills" id="quick"></div>
+  <div class="ret"><span class="mu">Retorno</span><b id="fRetorno">—</b></div>
+  <div id="sels"></div>
+  <button id="btnAddSel" onclick="addSel()">+ Adicionar jogo</button>
+  <div class="grid2" style="margin-top:8px">
+    <div><label>Data da aposta</label><input type="date" id="fData"></div>
+    <div><label>Status</label><select id="fStatus" onchange="ajustaStatus()"></select></div>
+    <div id="boxRes"><label>Resolvida em</label><input type="date" id="fDataRes"></div>
+    <div id="boxCash"><label>Cashout (R$)</label><input id="fCash" inputmode="decimal"></div>
+  </div>
+  <div class="pills"><label class="tg"><input type="checkbox" id="fFree" onchange="recalcOdd()"><span>Freebet</span></label><label class="tg"><input type="checkbox" id="fVivo"><span>Ao vivo</span></label></div>
+  <p id="fErr" class="neg"></p>
+  <button class="pri wide" onclick="salvarAposta()">Salvar aposta</button>
+</div></div>
+
+<datalist id="dlEsp"></datalist><datalist id="dlComp"></datalist><datalist id="dlMerc"></datalist>
+<datalist id="dlTime"></datalist><datalist id="dlEv"></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const K='minhasApostas_v1';
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const hoje=()=>new Date().toLocaleDateString('sv');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num2=v=>Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl=v=>(v<-0.004?'-':'')+'R$ '+num2(v);
+const sg=v=>(v<-0.004?'-':'+')+num2(v);
+const fmtP=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const pn=s=>{s=String(s??'').trim();if(!s)return 0;return s.includes(',')?+s.replace(/\./g,'').replace(',','.'):+s};
+const lista=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y)));
+const fdc=d=>d?d.split('-').reverse().join('/'):'';
+const fd=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
+const cls=v=>v>0.004?'pos':v<-0.004?'neg':'';
+const sumV=a=>a.reduce((s,m)=>s+ +m.valor,0);
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const mesNome=m=>MESES[+m.slice(5,7)-1]+' '+m.slice(0,4);
+const DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const ST={pend:'Pendente',green:'Green',red:'Red',mgreen:'Meio green',mred:'Meio red',anulada:'Anulada',cashout:'Cashout'};
+const PAL=['#ff7a1a','#ff3b5c','#2f6bff','#00b37e','#a855f7','#eab308'];
+const PER={d:'24 horas',s:'Semana',m:'Mês',a:'Ano'};
+const isW=s=>s==='green'||s==='mgreen',isL=s=>s==='red'||s==='mred';
+const resolvida=b=>b.status!=='pend';
+const dataRef=b=>b.dataRes||b.data;
+const porData=(a,b)=>dataRef(a).localeCompare(dataRef(b));
+const retorno=b=>b.freebet?b.stake*(b.odd-1):b.stake*b.odd;
+const tsRes=b=>b.resTs||new Date(dataRef(b)+'T12:00').getTime();
+const icoRes=x=>({g:'✓',r:'✗',v:'○'}[x.res]||'•');
+
+function padrao(){return{casas:[{id:uid(),nome:'Betano',cor:'#ff7a1a'},{id:uid(),nome:'Superbet',cor:'#ff3b5c'},{id:uid(),nome:'Sportingbet',cor:'#2f6bff'},{id:uid(),nome:'Bet365',cor:'#00b37e'}],
+ bets:[],movs:[],bonus:[],fech:[],cfg:{pin:'',limDep:0,ultBackup:'',fav:{esportes:'Futebol, Basquete, Tênis',comps:'Brasileirão, Libertadores, Champions League, Premier League, La Liga',mercados:'Resultado final, Ambas marcam, Over 2.5, Under 2.5, Handicap asiático, Escanteios'}}}}
+function normaliza(d){const p=padrao();d=Object.assign(p,d||{});d.cfg=Object.assign(padrao().cfg,d.cfg);d.cfg.fav=Object.assign(padrao().cfg.fav,d.cfg.fav);return d}
+function carregar(){try{return normaliza(JSON.parse(localStorage.getItem(K)))}catch(e){return normaliza({})}}
+let D=carregar(),per='a',lStatus='',lim=30,casaAberta=null,casaMes=hoje().slice(0,7);
+function salvar(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('Não foi possível salvar (memória cheia?). Faça um backup agora.')}}
+const casa=id=>D.casas.find(c=>c.id===id);
+const casaNome=id=>(casa(id)||{}).nome||'?';
+const casaCor=id=>{const i=D.casas.findIndex(c=>c.id===id);return i<0?'#666':(D.casas[i].cor||PAL[i%PAL.length])};
+const hash=s=>{let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+
+function lucro(b){const s=+b.stake,o=+b.odd,fb=b.freebet;
+ switch(b.status){case'green':return s*(o-1);case'red':return fb?0:-s;case'mgreen':return s/2*(o-1);
+  case'mred':return fb?0:-s/2;case'cashout':return(+b.cashout||0)-(fb?0:s);default:return 0}}
+function stats(bs){const r=bs.filter(b=>resolvida(b)&&b.status!=='anulada');const l=r.reduce((s,b)=>s+lucro(b),0);
+ const inv=r.filter(b=>!b.freebet).reduce((s,b)=>s+ +b.stake,0);
+ const w=r.filter(b=>isW(b.status)).length,x=r.filter(b=>isL(b.status)).length;
+ return{n:bs.length,res:r.length,l,inv,roi:inv?l/inv*100:0,ac:(w+x)?w/(w+x)*100:0,
+  oddM:r.length?r.reduce((s,b)=>s+ +b.odd,0)/r.length:0,stM:r.length?r.reduce((s,b)=>s+ +b.stake,0)/r.length:0}}
+function seqs(bs){const r=bs.filter(b=>isW(b.status)||isL(b.status)).sort(porData);let g=0,x=0,mg=0,mx=0;
+ r.forEach(b=>{if(isW(b.status)){g++;x=0}else{x++;g=0}mg=Math.max(mg,g);mx=Math.max(mx,x)});
+ let a=0,pk=0,dd=0;bs.filter(resolvida).sort(porData).forEach(b=>{a+=lucro(b);pk=Math.max(pk,a);dd=Math.max(dd,pk-a)});
+ return{g:mg,r:mx,dd}}
+function saldoCasa(cid){const bs=D.bets.filter(b=>!cid||b.casa===cid),ms=D.movs.filter(m=>!cid||m.casa===cid);
+ const dep=sumV(ms.filter(m=>m.tipo==='dep')),saq=sumV(ms.filter(m=>m.tipo==='saq'));
+ const luc=bs.filter(resolvida).reduce((s,b)=>s+lucro(b),0);
+ const aberto=bs.filter(b=>b.status==='pend'&&!b.freebet).reduce((s,b)=>s+ +b.stake,0);
+ return{dep,saq,luc,aberto,saldo:dep-saq+luc-aberto}}
+
+const kpi=([t,v,n])=>`<div class="kpi"><small>${t}</small><b class="${n==null?'':cls(n)}">${v}</b></div>`;
+const CH={};
+function grafico(id,type,labels,datasets){if(!window.Chart)return;if(CH[id])CH[id].destroy();
+ Chart.defaults.color='#8a8a8a';Chart.defaults.font.family='Inter';
+ CH[id]=new Chart($(id),{type,data:{labels,datasets},options:{plugins:{legend:{display:false}},
+  scales:{x:{grid:{display:false}},y:{grid:{color:'#262626'},ticks:{callback:v=>'R$ '+v}}}}})}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function anim(el,to){const fr=+(el.dataset.v||0);el.dataset.v=to;const t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=brl(fr+(to-fr)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function baixar(nome,conteudo,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function mesAnterior(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return d.toLocaleDateString('sv').slice(0,7)}
+function pills(el,items,cur,onPick){el.innerHTML='';items.forEach(([v,t,c])=>{const b=document.createElement('button');b.type='button';
+ b.className='pill'+(v===cur?' on':'');if(c){const d=document.createElement('span');d.className='cd';d.style.background=c;b.appendChild(d)}
+ b.appendChild(document.createTextNode(t));b.onclick=()=>onPick(v);el.appendChild(b)})}
+function quando(ts){const d=new Date(ts),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),ds=d.toLocaleDateString('sv');
+ if(ds===hoje())return'Hoje '+h;const am=new Date();am.setDate(am.getDate()+1);if(ds===am.toLocaleDateString('sv'))return'Amanhã '+h;
+ return DIAS[d.getDay()]+' '+fd(ds)+' '+h}
+
+/* ---------- navegação ---------- */
+function aba(t){document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ if(t!=='casas')casaAberta=null;window.scrollTo(0,0);render()}
+function render(){renderSelects();renderAlertas();const t=(document.querySelector('.tab.on')||{}).id;
+ if(t==='t-inicio')renderInicio();if(t==='t-casas')renderCasas();if(t==='t-jogos')renderJogos();
+ if(t==='t-stats'){setupAnalise();renderAnalise()}if(t==='t-mes')renderMes();if(t==='t-config')renderConfig()}
+function renderSelects(){const ss=D.bets.flatMap(b=>b.sels||[]),f=D.cfg.fav;
+ const dl=(id,arr)=>$(id).innerHTML=uniq(arr).map(x=>`<option value="${esc(x)}">`).join('');
+ dl('dlEsp',[...lista(f.esportes),...ss.map(s=>s.esporte)]);dl('dlComp',[...lista(f.comps),...ss.map(s=>s.comp)]);
+ dl('dlMerc',[...lista(f.mercados),...ss.map(s=>s.mercado)]);dl('dlTime',ss.map(s=>s.time));dl('dlEv',ss.map(s=>s.evento))}
+
+function aguardando(){const ag=Date.now()-2.5*36e5;return D.bets.filter(b=>b.status==='pend').flatMap(b=>b.sels.filter(s=>s.dh&&new Date(s.dh).getTime()<ag&&(b.tipo==='simples'||!s.res||s.res==='p'))).length}
+function renderAlertas(){const a=[],m=hoje().slice(0,7);
+ const dm=sumV(D.movs.filter(x=>x.tipo==='dep'&&x.data.startsWith(m))),L=+D.cfg.limDep;
+ if(L>0&&dm>=L)a.push(`Você atingiu o limite de depósitos do mês (${brl(dm)} de ${brl(L)}).`);
+ else if(L>0&&dm>=L*.8)a.push(`Você já usou ${fmtP(dm/L*100)} do limite de depósitos do mês.`);
+ const ag=aguardando();if(ag)a.push(`${ag} jogo(s) já terminaram e aguardam resultado. <button onclick="aba('jogos')">Marcar</button>`);
+ const ma=mesAnterior();
+ if(!D.fech.some(f=>f.mes===ma)&&D.bets.some(b=>dataRef(b).startsWith(ma)))a.push(`${mesNome(ma)} ainda não foi fechado. <button onclick="$('fMes').value='${ma}';fecharMes()">Fechar agora</button>`);
+ const ub=D.cfg.ultBackup;if(D.bets.length&&(!ub||(Date.now()-new Date(ub))/864e5>30))a.push(`Faz mais de 30 dias sem backup. <button onclick="exportar()">Baixar backup</button>`);
+ D.bonus.filter(b=>!b.usado&&b.validade).forEach(b=>{const d=(new Date(b.validade+'T23:59')-Date.now())/864e5;
+  if(d>=0&&d<=3)a.push(`Bônus "${esc(b.desc)}" na ${esc(casaNome(b.casa))} vence em ${Math.ceil(d)} dia(s).`)});
+ $('alertas').innerHTML=a.map(x=>`<div class="alerta">${x}</div>`).join('')}
+
+/* ---------- início ---------- */
+function inicioPer(){const n=new Date();if(per==='d')return Date.now()-864e5;if(per==='s')return Date.now()-7*864e5;
+ if(per==='m')return new Date(n.getFullYear(),n.getMonth(),1).getTime();return new Date(n.getFullYear(),0,1).getTime()}
+function renderInicio(){const h=new Date().getHours();$('saud').textContent=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ pills($('perP'),Object.entries(PER),per,v=>{per=v;renderInicio()});
+ const t0=inicioPer(),bp=D.bets.filter(b=>resolvida(b)&&tsRes(b)>=t0),s=stats(bp),tot=saldoCasa('');
+ anim($('sdv'),tot.saldo);
+ $('sdm').innerHTML=`<span class="${cls(s.l)}">${s.l<-0.004?'−':'+'}R$ ${num2(s.l)}</span> ${({d:'nas últimas 24h',s:'nos últimos 7 dias',m:'neste mês',a:'neste ano'})[per]}`;
+ const ms=D.movs.filter(m=>new Date(m.data+'T12:00').getTime()>=t0);
+ $('kpis').innerHTML=[['Apostas',s.res],['ROI',fmtP(s.roi),s.roi],['Acerto',fmtP(s.ac)],['Em aberto',brl(tot.aberto)],
+  ['Depósitos',brl(sumV(ms.filter(m=>m.tipo==='dep')))],['Saques',brl(sumV(ms.filter(m=>m.tipo==='saq')))],
+  ['Lucro total',brl(tot.luc),tot.luc],['Total depositado',brl(tot.dep)],['Resultado real',brl(tot.saq+tot.saldo-tot.dep),tot.saq+tot.saldo-tot.dep]].map(kpi).join('');
+ $('contas').innerHTML=D.casas.map(c=>{const sc=saldoCasa(c.id),lp=bp.filter(b=>b.casa===c.id).reduce((a,b)=>a+lucro(b),0);
+  return`<div class="conta" onclick="abreCasa('${c.id}')"><span class="cd" style="background:${casaCor(c.id)};width:12px;height:12px"></span><b style="font-weight:600">${esc(c.nome)}</b><span style="margin-left:auto;text-align:right">${brl(sc.saldo)}<br><small class="${cls(lp)}">${sg(lp)}</small></span><i class="ti ti-chevron-right mu"></i></div>`}).join('')||'<p class="mu">Nenhuma casa cadastrada.</p>';
+ const r=bp.slice().sort((a,b)=>tsRes(a)-tsRes(b));let ac=0;
+ grafico('chBanca','line',r.map(b=>fd(dataRef(b))),[{data:r.map(b=>+(ac+=lucro(b)).toFixed(2)),borderColor:'#d4ff3a',backgroundColor:'rgba(212,255,58,.08)',fill:true,tension:.35,pointRadius:0,borderWidth:2.5}]);
+ pills($('lStatusP'),[['','Todas'],['pend','Pendentes'],['green','Green'],['red','Red'],['cashout','Cashout']],lStatus,v=>{lStatus=v;lim=30;renderInicio()});
+ renderTodas()}
+function renderTodas(){const q=$('busca').value.toLowerCase();
+ const bs=D.bets.filter(b=>(!lStatus||b.status===lStatus)&&(!q||JSON.stringify([casaNome(b.casa),b.sels]).toLowerCase().includes(q))).sort((a,b)=>b.data.localeCompare(a.data));
+ $('todas').innerHTML=(bs.slice(0,lim).map(b=>betCard(b)).join('')||'<p class="mu">Nenhuma aposta. Abra uma casa na aba Casas e toque no + para registrar.</p>')+
+  (bs.length>lim?`<button class="wide" onclick="lim+=30;renderTodas()">Mostrar mais (${bs.length-lim})</button>`:'')}
+
+function betCard(b){const l=lucro(b),stc=isW(b.status)?'g':isL(b.status)?'r':b.status==='pend'?'p':'';
+ const feitos=b.sels.filter(s=>s.res==='g'||s.res==='v').length;
+ return`<div class="bet"><div class="row sb"><span class="row" style="gap:6px"><span class="cd" style="background:${casaCor(b.casa)}"></span><b>${esc(casaNome(b.casa))}</b><span class="mu">${b.tipo==='multipla'?`Múltipla ${b.status==='pend'?feitos+'/':''}${b.sels.length}`:'Simples'}${b.freebet?' · Freebet':''}${b.vivo?' · Ao vivo':''}</span></span><span class="st ${stc}">${ST[b.status]}</span></div>
+ <div class="sl">${b.sels.slice(0,6).map(s=>`<div>${b.tipo==='multipla'?`<span class="rs ${esc(s.res)}">${icoRes(s)}</span> `:''}${esc(s.evento||s.time)}${s.mercado?' <span class="mu">· '+esc(s.mercado)+'</span>':''}${s.dh&&b.status==='pend'?' <span class="mu">· '+quando(new Date(s.dh).getTime())+'</span>':''}</div>`).join('')}${b.sels.length>6?`<div class="mu">+ ${b.sels.length-6} jogos</div>`:''}</div>
+ <div class="row sb"><span class="mu">${fdc(b.data)} · @${(+b.odd).toFixed(2)} · ${brl(+b.stake)}</span><b class="${cls(l)}">${b.status==='pend'?brl(retorno(b)):(l>0.004?'+':'')+brl(l)}</b></div>
+ <div class="row acts"><select onchange="mudaStatus('${b.id}',this.value)">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===b.status?'selected':''}>${v}</option>`).join('')}</select>
+ <button onclick="editar('${b.id}')">Editar</button><button onclick="duplicar('${b.id}')">Duplicar</button><button onclick="excluir('${b.id}')" aria-label="Excluir"><i class="ti ti-trash"></i></button></div></div>`}
+function mudaStatus(id,s){const b=D.bets.find(x=>x.id===id);
+ if(s==='cashout'){const v=prompt('Valor recebido no cashout (R$):',b.cashout||'');if(v===null){render();return}b.cashout=pn(v)}
+ b.status=s;b.dataRes=s==='pend'?'':hoje();b.resTs=s==='pend'?0:Date.now();salvar();render()}
+function editar(id){abreSheet();preencher(D.bets.find(x=>x.id===id),false)}
+function duplicar(id){abreSheet();preencher(D.bets.find(x=>x.id===id),true)}
+function excluir(id){if(confirm('Excluir esta aposta?')){D.bets=D.bets.filter(x=>x.id!==id);salvar();render()}}
+
+/* ---------- casas ---------- */
+function abreCasa(id){casaAberta=id;casaMes=hoje().slice(0,7);document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-casas'));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==='casas'));window.scrollTo(0,0);render()}
+function renderCasas(){const det=!!casaAberta&&!!casa(casaAberta);$('casasHome').hidden=det;$('casaDet').hidden=!det;if(det)return renderCasaDet();
+ const m=hoje().slice(0,7);
+ $('car').innerHTML=D.casas.map(c=>{const sc=saldoCasa(c.id),lm=D.bets.filter(b=>b.casa===c.id&&resolvida(b)&&dataRef(b).startsWith(m)).reduce((a,b)=>a+lucro(b),0),ab=D.bets.filter(b=>b.casa===c.id&&b.status==='pend').length;
+  return`<div class="cc" style="--c:${casaCor(c.id)}" onclick="abreCasa('${c.id}')"><div class="cc-in"><div class="orb"></div><div class="orb o2"></div>
+  ${c.logo?`<img src="${esc(c.logo)}" class="logo" alt="">`:`<div class="nm">${esc(c.nome)}</div>`}
+  <div class="glass"><small>Saldo</small><b>${brl(sc.saldo)}</b><div class="row"><span class="chipc ${cls(lm)}">${sg(lm)} no mês</span><span class="chipc">${ab} em aberto</span></div></div></div></div>`}).join('')+
+  `<div class="cc nova" onclick="novaCasa()"><div class="cc-in"><i class="ti ti-plus" style="font-size:52px"></i><div style="margin-top:10px">Nova casa</div></div></div>`;
+ setupCar()}
+function setupCar(){const car=$('car'),cards=[...car.children];
+ const upd=()=>{const r=car.getBoundingClientRect(),cx=r.left+r.width/2;cards.forEach(el=>{const b=el.getBoundingClientRect(),d=Math.max(-1.5,Math.min(1.5,(b.left+b.width/2-cx)/b.width));
+  el.style.transform=`perspective(1100px) rotateY(${-d*30}deg) scale(${1-Math.abs(d)*.12})`;el.style.opacity=1-Math.abs(d)*.4;el.dataset.ativo=Math.abs(d)<.5?1:''})};
+ car.onscroll=()=>requestAnimationFrame(upd);requestAnimationFrame(upd);
+ cards.forEach(el=>{const inn=el.firstElementChild;
+  el.onpointermove=e=>{if(!el.dataset.ativo)return;const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+   inn.style.transform=`perspective(900px) rotateX(${-y*16}deg) rotateY(${x*16}deg)`;inn.style.setProperty('--mx',(x+.5)*100+'%');inn.style.setProperty('--my',(y+.5)*100+'%')};
+  el.onpointerleave=()=>{inn.style.transform=''}})}
+function novaCasa(){const n=(prompt('Nome da casa:')||'').trim();if(!n)return;D.casas.push({id:uid(),nome:n,cor:PAL[D.casas.length%PAL.length]});salvar();render();
+ setTimeout(()=>{const car=$('car');car.scrollTo({left:car.scrollWidth,behavior:'smooth'})},50)}
+function renderCasaDet(){const c=casa(casaAberta),cor=casaCor(c.id),sc=saldoCasa(c.id),mn=MESES[+casaMes.slice(5)-1].toLowerCase();
+ const bs=D.bets.filter(b=>b.casa===c.id&&(b.data.startsWith(casaMes)||dataRef(b).startsWith(casaMes)||b.status==='pend')).sort((a,b)=>(a.status==='pend'?0:1)-(b.status==='pend'?0:1)||b.data.localeCompare(a.data));
+ const st=stats(D.bets.filter(b=>b.casa===c.id&&resolvida(b)&&dataRef(b).startsWith(casaMes)));
+ const real=c.real!=null&&c.real!==''?pn(c.real):null,dif=real==null?null:real-sc.saldo;
+ const movs=D.movs.filter(m=>m.casa===c.id).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,20);
+ const bon=D.bonus.filter(b=>b.casa===c.id&&!b.usado);
+ $('casaDet').innerHTML=`
+ <div class="row sb"><button class="ic" onclick="casaAberta=null;render()" aria-label="Voltar"><i class="ti ti-arrow-left"></i></button><input type="month" value="${casaMes}" onchange="casaMes=this.value;renderCasas()" style="width:auto"></div>
+ <div class="dethero" style="--c:${cor}"><div class="orb"></div>${c.logo?`<img src="${esc(c.logo)}" class="logo" style="margin:0 0 12px;max-height:70px" alt="">`:`<div class="nm">${esc(c.nome)}</div>`}
+  <small style="opacity:.8">Saldo</small><b>${brl(sc.saldo)}</b>
+  <div class="row"><span class="chipc ${cls(st.l)}">${sg(st.l)} em ${mn}</span><span class="chipc">ROI ${fmtP(st.roi)}</span><span class="chipc">Acerto ${fmtP(st.ac)}</span></div></div>
+ <h2>Apostas de ${mn}</h2>
+ ${bs.map(b=>betCard(b)).join('')||'<div class="card mu">Nenhuma aposta neste mês. Toque no + para adicionar.</div>'}
+ <details class="card"><summary>Depósitos e saques</summary>
+  <div class="grid2" style="margin-top:10px"><select id="dTipo"><option value="dep">Depósito</option><option value="saq">Saque</option></select><input id="dValor" inputmode="decimal" placeholder="Valor (R$)"></div>
+  <input id="dData" type="date" value="${hoje()}" style="margin-top:8px"><button class="pri wide" onclick="addMov()">Registrar</button>
+  <p class="mu">Depositado ${brl(sc.dep)} · Sacado ${brl(sc.saq)}</p>
+  ${movs.length?'<table>'+movs.map(m=>`<tr><td>${fdc(m.data)}</td><td>${m.tipo==='dep'?'Depósito':'Saque'}</td><td>${brl(+m.valor)}</td><td><button onclick="excluirMov('${m.id}')" aria-label="Excluir">✕</button></td></tr>`).join('')+'</table>':''}</details>
+ <details class="card"><summary>Freebets e bônus (${bon.length})</summary>
+  <input id="bDesc" placeholder="Freebet Brasileirão" style="margin-top:10px"><div class="grid2" style="margin-top:8px"><input id="bValor" inputmode="decimal" placeholder="Valor (R$)"><input id="bVal" type="date"></div>
+  <button class="wide" onclick="addBonus()">Adicionar bônus</button>
+  ${bon.map(b=>`<div class="row sb" style="border-bottom:1px solid var(--bd);padding:8px 0"><span>${esc(b.desc)}${+b.valor?' · '+brl(+b.valor):''}${b.validade?' <span class="mu">vence '+fdc(b.validade)+'</span>':''}</span><span><button onclick="usarBonus('${b.id}')">Usar</button><button onclick="excluirBonus('${b.id}')" aria-label="Excluir">✕</button></span></div>`).join('')}</details>
+ <details class="card"><summary>Conferir saldo</summary>
+  <label>Saldo que aparece na ${esc(c.nome)} agora</label><input inputmode="decimal" value="${real??''}" onchange="confere(this.value)">
+  ${dif==null?'':Math.abs(dif)<0.01?'<p class="pos">✓ Bate com o app.</p>':`<p class="neg">Diferença de ${brl(dif)}. Pode ser aposta não registrada, bônus, ou depósito/saque faltando.</p>`}</details>
+ <details class="card"><summary>Personalizar casa</summary>
+  <label>Nome</label><input value="${esc(c.nome)}" onchange="editCasa('nome',this.value)">
+  <label>Cor</label><input type="color" value="${cor}" onchange="editCasa('cor',this.value)">
+  <label>Logo (imagem sua, fica só neste aparelho)</label><input type="file" accept="image/*" onchange="logoCasa(this)">
+  <div class="row" style="margin-top:10px">${c.logo?`<button onclick="editCasa('logo','')">Remover logo</button>`:''}<button onclick="excluirCasa()" style="color:var(--rd)">Excluir casa</button></div></details>
+ <button class="fabmini" onclick="novaAposta('${c.id}')" aria-label="Adicionar aposta nesta casa"><i class="ti ti-plus"></i></button>`}
+function confere(v){casa(casaAberta).real=v;salvar();render()}
+function editCasa(k,v){const c=casa(casaAberta);if(k==='nome'&&!v.trim())return;c[k]=k==='nome'?v.trim():v;salvar();render()}
+function logoCasa(inp){const f=inp.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,300/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+ cv.width=img.width*s;cv.height=img.height*s;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);editCasa('logo',cv.toDataURL('image/png'));URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)}
+function excluirCasa(){const id=casaAberta;if(D.bets.some(b=>b.casa===id)||D.movs.some(m=>m.casa===id))return alert('Essa casa tem apostas ou movimentações e não pode ser excluída.');
+ if(confirm('Excluir casa?')){D.casas=D.casas.filter(c=>c.id!==id);casaAberta=null;salvar();render()}}
+function addMov(){const v=pn($('dValor').value),t=$('dTipo').value,d=$('dData').value||hoje();if(!(v>0))return alert('Informe um valor.');
+ const L=+D.cfg.limDep;if(t==='dep'&&L>0){const dm=sumV(D.movs.filter(x=>x.tipo==='dep'&&x.data.startsWith(d.slice(0,7))));
+  if(dm+v>L&&!confirm(`Esse depósito passa do seu limite mensal (${brl(dm+v)} de ${brl(L)}). Registrar mesmo assim?`))return}
+ D.movs.push({id:uid(),casa:casaAberta,tipo:t,valor:v,data:d});salvar();render();toast('Registrado')}
+function excluirMov(id){if(confirm('Excluir movimentação?')){D.movs=D.movs.filter(m=>m.id!==id);salvar();render()}}
+function addBonus(){const d=$('bDesc').value.trim();if(!d)return alert('Descreva o bônus.');
+ D.bonus.push({id:uid(),casa:casaAberta,desc:d,valor:pn($('bValor').value),validade:$('bVal').value,usado:false});salvar();render()}
+function usarBonus(id){const b=D.bonus.find(x=>x.id===id);b.usado=true;salvar();novaAposta(b.casa);$('fFree').checked=true;if(+b.valor)$('fStake').value=b.valor;recalcOdd()}
+function excluirBonus(id){D.bonus=D.bonus.filter(x=>x.id!==id);salvar();render()}
+/* ---------- próximos jogos ---------- */
+function renderJogos(){const agora=Date.now(),lim2=agora-2.5*36e5,itens=[];
+ const pend=D.bets.filter(b=>b.status==='pend');
+ pend.forEach(b=>{const tot=b.sels.length,feitos=b.sels.filter(s=>s.res==='g'||s.res==='v').length;
+  b.sels.forEach((s,i)=>{if(b.tipo==='multipla'&&s.res&&s.res!=='p')return;itens.push({b,s,i,tot,feitos,ts:s.dh?new Date(s.dh).getTime():null})})});
+ const G={};itens.forEach(it=>{const k=(it.ts||'x')+'|'+norm(it.s.evento||it.s.time);(G[k]=G[k]||{ts:it.ts,ev:it.s.evento||it.s.time||'Jogo',comp:it.s.comp,its:[]}).its.push(it)});
+ const jogos=Object.values(G);
+ const ag=jogos.filter(j=>j.ts&&j.ts<lim2),fut=jogos.filter(j=>j.ts&&j.ts>=lim2).sort((a,b)=>a.ts-b.ts),sem=jogos.filter(j=>!j.ts);
+ const slots=[];fut.forEach(j=>{const l=slots[slots.length-1];if(l&&l.ts===j.ts)l.js.push(j);else slots.push({ts:j.ts,js:[j]})});
+ slots.forEach(s=>s.js.sort((a,b)=>nApostas(b)-nApostas(a)));
+ const multis=pend.filter(b=>b.tipo==='multipla');
+ let h='';
+ if(slots.length){const s=slots[0];h+=`<div class="slot"><div class="row sb"><b style="font-size:13px">${s.ts<=agora?'● Em andamento':'Próximo horário'}</b><span class="badge" style="background:#111;color:#f5f5f5">${quando(s.ts)}</span></div>
+  <div style="font-size:26px;font-weight:800;font-style:italic;margin:8px 0 2px">${s.js.length} jogo${s.js.length>1?'s':''}</div>${s.js.map(jogoHtml).join('')}</div>`}
+ else h+=`<div class="card"><b>Nenhum jogo agendado</b><p class="mu">Ao criar uma aposta, preencha a data e hora de cada jogo para eles aparecerem aqui.</p></div>`;
+ if(ag.length)h+=`<div class="card" style="box-shadow:0 0 0 1px #5a4a10"><h2>Aguardando resultado</h2><p class="mu" style="margin-top:-6px">Esses jogos já devem ter terminado. Marque ✓ ou ✗.</p>${ag.sort((a,b)=>a.ts-b.ts).map(jogoHtml).join('')}</div>`;
+ slots.slice(1).forEach(s=>{h+=`<div class="card"><div class="row sb"><h2 style="margin:0">${quando(s.ts)}</h2><span class="mu">${s.js.length} jogo${s.js.length>1?'s':''}</span></div>${s.js.map(jogoHtml).join('')}</div>`});
+ if(sem.length)h+=`<div class="card"><h2>Sem horário definido</h2>${sem.map(jogoHtml).join('')}</div>`;
+ if(multis.length)h+=`<div class="card"><h2>Múltiplas em andamento</h2>${multis.map(b=>{const f=b.sels.filter(s=>s.res==='g'||s.res==='v').length,t=b.sels.length;
+  return`<div style="margin:12px 0"><div class="row sb"><span class="row" style="gap:6px"><span class="cd" style="background:${casaCor(b.casa)}"></span><b style="font-weight:600">${esc(casaNome(b.casa))}</b><span class="mu">@${(+b.odd).toFixed(2)} · ${brl(+b.stake)} → ${brl(retorno(b))}</span></span><b>${f}/${t}</b></div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>`}).join('')}</div>`;
+ $('jogos').innerHTML=h}
+function nApostas(j){return new Set(j.its.map(x=>x.b.id)).size}
+function jogoHtml(j){const n=nApostas(j),todasM=j.its.every(x=>x.b.tipo==='multipla');
+ return`<div class="jg ${n>1?'dup':''}"><div class="row sb"><b style="font-weight:700">${esc(j.ev)}</b>${n>1?`<span class="badge">em ${n} ${todasM?'múltiplas':'apostas'}</span>`:''}</div>
+ ${j.comp?`<div class="mu">${esc(j.comp)}</div>`:''}
+ ${j.its.map(it=>`<div class="ap"><span class="cd" style="background:${casaCor(it.b.casa)}"></span><span>${esc(casaNome(it.b.casa))} · ${it.b.tipo==='multipla'?`Múltipla ${it.feitos}/${it.tot}`:'Simples'}${it.s.mercado?' · '+esc(it.s.mercado):''}</span>
+ <span class="mk"><button onclick="marcar('${it.b.id}',${it.i},'g')" aria-label="Green">✓</button><button onclick="marcar('${it.b.id}',${it.i},'r')" aria-label="Red">✗</button></span></div>`).join('')}</div>`}
+function marcar(id,i,r){const b=D.bets.find(x=>x.id===id);
+ if(b.tipo==='simples')b.status=r==='g'?'green':'red';
+ else{b.sels[i].res=r;const rs=b.sels.map(s=>s.res);if(rs.includes('r'))b.status='red';else if(rs.every(x=>x==='g'||x==='v')&&rs.includes('g'))b.status='green'}
+ if(b.status!=='pend'){b.dataRes=hoje();b.resTs=Date.now();toast(b.status==='green'?'Green! Aposta finalizada':'Red. Aposta finalizada')}else toast('Marcado');
+ salvar();render()}
+
+/* ---------- formulário ---------- */
+function abreSheet(){$('sheet').classList.add('open');document.body.style.overflow='hidden'}
+function fechaSheet(){$('sheet').classList.remove('open');document.body.style.overflow=''}
+function novaAposta(cid){limparForm();if(cid)$('fCasa').value=cid;renderFormPills();abreSheet()}
+function renderFormPills(){pills($('fCasaP'),D.casas.map(c=>[c.id,c.nome,casaCor(c.id)]),$('fCasa').value,v=>{$('fCasa').value=v;renderFormPills()});
+ pills($('fTipoP'),[['simples','Simples'],['multipla','Múltipla']],$('fTipo').value,v=>{$('fTipo').value=v;ajustaTipo();renderFormPills()});
+ pills($('quick'),[[10,'+10'],[20,'+20'],[50,'+50'],[100,'+100']],null,v=>{$('fStake').value=((pn($('fStake').value)||0)+v).toFixed(2);recalcOdd()})}
+function addSel(s={}){const d=document.createElement('div');d.className='sel';
+ d.innerHTML=`<div class="row sb"><b class="mu" style="font-weight:600">Jogo</b><button class="sm" style="padding:4px 10px" onclick="this.closest('.sel').remove();recalcOdd(true)">Remover</button></div>
+ <input data-k="evento" list="dlEv" placeholder="Barcelona x Real Madrid">
+ <div><label style="margin-top:0">Data e hora do jogo</label><input data-k="dh" type="datetime-local"></div>
+ <div class="grid2"><input data-k="mercado" list="dlMerc" placeholder="Mercado"><input data-k="time" list="dlTime" placeholder="Time apostado"></div>
+ <div class="grid2"><input data-k="comp" list="dlComp" placeholder="Competição"><input data-k="esporte" list="dlEsp" placeholder="Esporte"></div>
+ <div class="grid2 sm"><input data-k="odd" inputmode="decimal" placeholder="Odd do jogo"><select data-k="res"><option value="p">Pendente</option><option value="g">Green</option><option value="r">Red</option><option value="v">Anulada</option></select></div>`;
+ d.querySelectorAll('[data-k]').forEach(i=>{if(s[i.dataset.k]!=null&&s[i.dataset.k]!=='')i.value=s[i.dataset.k]});
+ if(!s.esporte){const f=lista(D.cfg.fav.esportes)[0];if(f)d.querySelector('[data-k=esporte]').value=f}
+ d.addEventListener('input',e=>recalcOdd(e.target.dataset.k==='res'||e.target.dataset.k==='odd'));
+ $('sels').appendChild(d);ajustaTipo()}
+function ajustaTipo(){const m=$('fTipo').value==='multipla';if(!$('sels').children.length)return addSel();
+ document.querySelectorAll('#sels .sm').forEach(e=>e.hidden=!m);$('btnAddSel').hidden=!m;recalcOdd()}
+function ajustaStatus(){const s=$('fStatus').value;$('boxCash').hidden=s!=='cashout';$('boxRes').hidden=s==='pend';
+ if(s!=='pend'&&!$('fDataRes').value)$('fDataRes').value=$('fData').value||hoje()}
+function recalcOdd(auto){if($('fTipo').value==='multipla'){const ss=[...$('sels').children];
+  const os=ss.map(d=>d.querySelector('[data-k=res]').value==='v'?1:pn(d.querySelector('[data-k=odd]').value));
+  if(os.length&&os.every(o=>o>=1)&&os.some(o=>o>1))$('fOdd').value=os.reduce((a,b)=>a*b,1).toFixed(2);
+  if(auto){const rs=ss.map(d=>d.querySelector('[data-k=res]').value);
+   if(rs.includes('r'))$('fStatus').value='red';else if(rs.length&&rs.every(r=>r==='g'||r==='v')&&rs.includes('g'))$('fStatus').value='green';ajustaStatus()}}
+ const s=pn($('fStake').value),o=pn($('fOdd').value);
+ $('fRetorno').textContent=s>0&&o>1?brl($('fFree').checked?s*(o-1):s*o):'—'}
+function limparForm(){['fId','fStake','fOdd','fCash','fDataRes'].forEach(i=>$(i).value='');$('fTipo').value='simples';$('fData').value=hoje();
+ $('fStatus').value='pend';$('fFree').checked=false;$('fVivo').checked=false;$('fErr').textContent='';$('fTitulo').textContent='Nova aposta';
+ $('ocrStatus').hidden=true;$('ocrBox').hidden=true;
+ if(!casa($('fCasa').value))$('fCasa').value=(D.casas[0]||{}).id||'';$('sels').innerHTML='';addSel();ajustaStatus();renderFormPills()}
+function preencher(b,dup){limparForm();$('fId').value=dup?'':b.id;$('fTipo').value=b.tipo;$('fCasa').value=b.casa;
+ $('fData').value=dup?hoje():b.data;$('fStake').value=b.stake;$('fOdd').value=b.odd;$('fStatus').value=dup?'pend':b.status;
+ $('fCash').value=dup?'':(b.cashout||'');$('fDataRes').value=dup?'':(b.dataRes||'');$('fFree').checked=!dup&&!!b.freebet;$('fVivo').checked=!!b.vivo;
+ $('sels').innerHTML='';b.sels.forEach(s=>addSel(dup?{...s,res:'p'}:s));ajustaTipo();ajustaStatus();renderFormPills();
+ $('fTitulo').textContent=dup?'Nova aposta (cópia)':'Editar aposta'}
+function salvarAposta(){const multi=$('fTipo').value==='multipla';
+ const sels=[...$('sels').children].map(d=>{const o={};d.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=i.value.trim());
+  if(!multi){delete o.odd;delete o.res}return o}).filter(s=>s.evento||s.time||s.mercado);
+ const b={id:$('fId').value||uid(),tipo:multi?'multipla':'simples',casa:$('fCasa').value,data:$('fData').value||hoje(),
+  stake:pn($('fStake').value),odd:pn($('fOdd').value),status:$('fStatus').value,cashout:pn($('fCash').value),
+  freebet:$('fFree').checked,vivo:$('fVivo').checked,sels};
+ b.dataRes=b.status==='pend'?'':($('fDataRes').value||b.data);
+ const er=[];if(!b.casa)er.push('escolha a casa');if(!(b.stake>0))er.push('informe a stake');if(!(b.odd>1))er.push('a odd deve ser maior que 1');
+ if(!sels.length)er.push('preencha pelo menos um jogo');if(multi&&sels.length<2)er.push('a múltipla precisa de 2 ou mais jogos');
+ if(er.length){$('fErr').textContent='Corrija: '+er.join(', ')+'.';return}
+ const ant=D.bets.find(x=>x.id===b.id);
+ b.resTs=b.status==='pend'?0:(ant&&ant.resTs&&ant.status!=='pend'?ant.resTs:Date.now());
+ if(!ant&&!b.freebet){const ult=D.bets.filter(x=>!x.freebet).sort((a,c)=>a.data.localeCompare(c.data)).slice(-30);
+  const med=ult.length>=5?ult.reduce((s,x)=>s+ +x.stake,0)/ult.length:0;
+  if(med&&b.stake>=2*med&&!confirm(`Atenção: essa stake (${brl(b.stake)}) é ${(b.stake/med).toFixed(1)}x a sua média (${brl(med)}).\n\nApostar mais alto para recuperar perdas costuma aumentar o prejuízo. Salvar mesmo assim?`))return}
+ if(ant)Object.assign(ant,b);else D.bets.push(b);salvar();fechaSheet();toast('Aposta salva');render()}
+function calc(){const os=$('cOdds').value.split(/\s+/).map(pn).filter(x=>x>1),s=pn($('cStake').value);
+ if(!os.length){$('cRes').innerHTML='';return}const o=os.reduce((a,b)=>a*b,1);
+ $('cRes').innerHTML=`Odd total: <b>${o.toFixed(2)}</b>${s>0?` · Retorno: <b>${brl(s*o)}</b> · Lucro: <b class="pos">${brl(s*(o-1))}</b>`:''}<br><span class="mu">Probabilidade implícita: ${fmtP(100/o)}</span>`}
+
+/* ---------- foto (OCR) ---------- */
+function carregaScript(src){return new Promise((ok,er)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=er;document.head.appendChild(s)})}
+async function lerFoto(inp){const f=inp.files[0];if(!f)return;const st=$('ocrStatus');st.hidden=false;
+ try{if(!window.Tesseract){st.textContent='Carregando leitor de imagem...';await carregaScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')}
+  st.textContent='Lendo imagem... (na primeira vez demora mais)';
+  const {data}=await Tesseract.recognize(f,'por',{logger:m=>{if(m.status==='recognizing text')st.textContent='Lendo... '+Math.round(m.progress*100)+'%'}});
+  const cid=$('fCasa').value;interpretar(data.text,cid);$('ocrTxt').textContent=data.text;$('ocrBox').hidden=false;st.hidden=false;
+  st.textContent='Pronto. Confira os campos e preencha data e hora dos jogos.'}
+ catch(e){st.textContent='Não consegui ler a imagem (precisa de internet na primeira vez). Preencha manualmente.'}
+ inp.value=''}
+function interpretar(T,cid){const low=T.toLowerCase();limparForm();$('fCasa').value=cid;
+ const c=D.casas.find(c=>low.includes(c.nome.toLowerCase()));if(c)$('fCasa').value=c.id;
+ const rx=re=>{const m=T.match(re);return m?pn(m[1].replace(/\s/g,'')):0};
+ const reais=[...T.matchAll(/R\$\s*([\d.]+,\d{2})/g)].map(m=>pn(m[1]));
+ let stake=rx(/(?:valor|aposta|stake|apostado|montante)[^\d\n]{0,20}([\d.]+,\d{2}|\d+\.\d{2})/i)||reais[0]||0;
+ const ret=rx(/(?:retorno|ganhos?|pagamento|pr[eê]mio)[^\d\n]{0,25}([\d.]+,\d{2}|\d+\.\d{2})/i)||(reais.length>1?Math.max(...reais):0);
+ let odd=rx(/(?:odds?|cota[cç][aã]o)(?:\s*total)?[^\d\n]{0,10}(\d{1,3}[.,]\d{1,2})/i);if(!odd&&stake&&ret>stake)odd=ret/stake;
+ const linhas=T.split('\n').map(l=>l.trim()).filter(Boolean);
+ const evs=linhas.filter(l=>/\s(x|vs\.?|v)\s/i.test(l)&&l.length<70);
+ const soltas=[...T.matchAll(/(?<![\d$.,])(\d{1,2}[.,]\d{2})(?![\d%])/g)].map(m=>pn(m[1])).filter(x=>x>1&&x<100&&!reais.includes(x));
+ const dt=T.match(/(\d{2})\/(\d{2})\/(\d{4})/);if(dt)$('fData').value=`${dt[3]}-${dt[2]}-${dt[1]}`;
+ const multi=evs.length>1;$('fTipo').value=multi?'multipla':'simples';$('sels').innerHTML='';
+ (evs.length?evs:['']).forEach((ev,i)=>addSel({evento:ev,odd:multi&&soltas[i]?soltas[i].toFixed(2):''}));ajustaTipo();
+ if(stake)$('fStake').value=stake.toFixed(2);if(odd)$('fOdd').value=odd.toFixed(2);
+ if(/cash\s?out/i.test(T)){$('fStatus').value='cashout';if(ret)$('fCash').value=ret.toFixed(2)}
+ else if(/\b(ganhou|ganha|vencedora|green)\b/i.test(T))$('fStatus').value='green';
+ else if(/\b(perdeu|perdida|perdedora|red)\b/i.test(T))$('fStatus').value='red';
+ ajustaStatus();recalcOdd();renderFormPills()}
+
+/* ---------- estatísticas ---------- */
+function setupAnalise(){const ch=new Set([...document.querySelectorAll('#aCasas input:checked')].map(i=>i.value));
+ $('aCasas').innerHTML=D.casas.map(c=>`<label class="tg"><input type="checkbox" value="${c.id}" ${ch.has(c.id)?'checked':''}><span>${esc(c.nome)}</span></label>`).join('');
+ const ss=D.bets.flatMap(b=>b.sels||[]);
+ [['aEsp','esporte'],['aComp','comp'],['aMerc','mercado']].forEach(([id,k])=>{const el=$(id),v=el.value;
+  el.innerHTML='<option value="">Todos</option>'+uniq(ss.map(s=>s[k])).map(x=>`<option>${esc(x)}</option>`).join('');el.value=v});
+ if(!$('aDia').options.length)$('aDia').innerHTML='<option value="">Todos</option>'+DIAS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}
+function filtrar(){const casas=[...document.querySelectorAll('#aCasas input:checked')].map(i=>i.value),g=id=>$(id).value;
+ return D.bets.filter(b=>{const ss=b.sels||[];
+  if(casas.length&&!casas.includes(b.casa))return false;
+  if(g('aEsp')&&!ss.some(s=>s.esporte===g('aEsp')))return false;
+  if(g('aComp')&&!ss.some(s=>s.comp===g('aComp')))return false;
+  if(g('aMerc')&&!ss.some(s=>s.mercado===g('aMerc')))return false;
+  if(g('aTipo')&&b.tipo!==g('aTipo'))return false;
+  if(g('aOmin')&&b.odd<pn(g('aOmin')))return false;if(g('aOmax')&&b.odd>pn(g('aOmax')))return false;
+  if(g('aDia')!==''&&String(new Date(b.data+'T12:00').getDay())!==g('aDia'))return false;
+  if(g('aVivo')!==''&&(b.vivo?'1':'0')!==g('aVivo'))return false;
+  if(g('aDe')&&b.data<g('aDe'))return false;if(g('aAte')&&b.data>g('aAte'))return false;return true})}
+const um=(b,k)=>{const v=uniq((b.sels||[]).map(s=>s[k]));return v.length===1?v[0]:v.length?'Misto':'(sem)'};
+const faixa=o=>o<1.5?'1.01–1.49':o<2?'1.50–1.99':o<3?'2.00–2.99':o<5?'3.00–4.99':'5.00+';
+function renderAnalise(){const bs=filtrar(),s=stats(bs),sq=seqs(bs);
+ $('aKpis').innerHTML=[['Apostas',s.n],['Lucro',brl(s.l),s.l],['ROI',fmtP(s.roi),s.roi],['Acerto',fmtP(s.ac)],['Odd média',s.oddM.toFixed(2)],
+  ['Stake média',brl(s.stM)],['Seq. green',sq.g],['Seq. red',sq.r],['Maior queda',brl(-sq.dd),-sq.dd]].map(kpi).join('');
+ const gk={casa:b=>casaNome(b.casa),esporte:b=>um(b,'esporte'),comp:b=>b.tipo==='multipla'?'Múltipla':um(b,'comp'),mercado:b=>b.tipo==='multipla'?'Múltipla':um(b,'mercado'),
+  faixa:b=>faixa(+b.odd),dia:b=>DIAS[new Date(b.data+'T12:00').getDay()],vivo:b=>b.vivo?'Ao vivo':'Pré-jogo',tipo:b=>b.tipo==='multipla'?'Múltipla':'Simples',
+  mes:b=>dataRef(b).slice(0,7)}[$('aGrupo').value];
+ const G={};bs.forEach(b=>{const k=gk(b);(G[k]=G[k]||[]).push(b)});
+ const rows=Object.entries(G).map(([k,v])=>[k,stats(v)]).sort((a,b)=>b[1].l-a[1].l);
+ $('aTab').innerHTML=rows.length?'<table><tr><th>Grupo</th><th>Apostas</th><th>Lucro</th><th>ROI</th><th>Acerto</th></tr>'+rows.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${x.n}</td><td class="${cls(x.l)}">${brl(x.l)}</td><td class="${cls(x.roi)}">${fmtP(x.roi)}</td><td>${fmtP(x.ac)}</td></tr>`).join('')+'</table>':'<p class="mu">Sem apostas nesse filtro.</p>';
+ const T={};bs.filter(resolvida).forEach(b=>(b.sels||[]).forEach(s=>{const nm=(s.time||'').trim();if(!nm)return;
+  const r=b.tipo==='multipla'?s.res:(isW(b.status)?'g':isL(b.status)?'r':'');if(r!=='g'&&r!=='r')return;
+  const k=norm(nm),t=T[k]=T[k]||{nome:nm,g:0,r:0,derr:0,l:0};
+  if(r==='g')t.g++;else{t.r++;if(b.tipo==='multipla')t.derr++}if(b.tipo==='simples')t.l+=lucro(b)}));
+ const arr=Object.values(T);
+ const tab=(tit,lst)=>`<h2 style="margin-top:6px">${tit}</h2>`+(lst.length?'<table><tr><th>Time</th><th>Acertos</th><th>Erros</th><th>Derrubou múltipla</th><th>Lucro simples</th></tr>'+lst.map(t=>`<tr><td>${esc(t.nome)}</td><td class="pos">${t.g}</td><td class="neg">${t.r}</td><td>${t.derr}</td><td class="${cls(t.l)}">${brl(t.l)}</td></tr>`).join('')+'</table>':'<p class="mu">Preencha "Time apostado" nos jogos para ver aqui.</p>');
+ $('aTimes').innerHTML=tab('Times que mais te fizeram perder',arr.filter(t=>t.r).sort((a,b)=>b.r-a.r||b.derr-a.derr).slice(0,10))+tab('Times que você mais acertou',arr.filter(t=>t.g).sort((a,b)=>b.g-a.g).slice(0,10))}
+
+/* ---------- meses ---------- */
+function resumoMes(m){const bs=D.bets.filter(b=>resolvida(b)&&dataRef(b).startsWith(m)),pc={};
+ bs.forEach(b=>pc[b.casa]=(pc[b.casa]||0)+lucro(b));const tot=bs.reduce((s,b)=>s+lucro(b),0),st=stats(bs);
+ const pend=D.bets.filter(b=>b.status==='pend'&&b.data.startsWith(m)).length,ms=D.movs.filter(x=>x.data.startsWith(m));
+ const dep=sumV(ms.filter(x=>x.tipo==='dep')),saq=sumV(ms.filter(x=>x.tipo==='saq'));
+ let t=`${mesNome(m)}: ${sg(tot)}\n`+Object.entries(pc).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`  ${casaNome(c)}: ${sg(v)}`).join('\n');
+ t+=`\n\nApostas: ${st.res} | ROI: ${fmtP(st.roi)} | Acerto: ${fmtP(st.ac)}`;
+ if(dep||saq)t+=`\nDepósitos: ${brl(dep)} | Saques: ${brl(saq)}`;if(pend)t+=`\n${pend} aposta(s) ainda pendente(s)`;
+ return{mes:m,texto:t,lucro:tot,em:hoje()}}
+function fecharMes(){const m=$('fMes').value;if(!m)return alert('Escolha o mês.');const r=resumoMes(m);
+ D.fech=D.fech.filter(f=>f.mes!==m);D.fech.push(r);salvar();aba('mes');
+ if(confirm(`${mesNome(m)} fechado e salvo.\n\nQuer baixar o backup agora? (recomendado)`))exportar()}
+function renderMes(){$('parcial').textContent=resumoMes(hoje().slice(0,7)).texto;
+ $('listaFech').innerHTML=D.fech.slice().sort((a,b)=>b.mes.localeCompare(a.mes)).map(f=>`<div class="card"><pre>${esc(f.texto)}</pre><div class="row"><button class="pri" onclick="copiar('${f.mes}')"><i class="ti ti-copy"></i> Copiar</button><button onclick="$('fMes').value='${f.mes}';fecharMes()">Atualizar</button><button onclick="excluirFech('${f.mes}')">Excluir</button></div><p class="mu">Fechado em ${fdc(f.em)}</p></div>`).join('')||'<div class="card mu">Nenhum mês fechado ainda.</div>';
+ const anos=uniq([hoje().slice(0,4),...D.bets.map(b=>dataRef(b).slice(0,4)),...D.movs.map(m=>m.data.slice(0,4))]).reverse();
+ const el=$('anoSel'),v=el.value;el.innerHTML=anos.map(a=>`<option>${a}</option>`).join('');el.value=anos.includes(v)?v:anos[0];
+ if(!$('calMes').value)$('calMes').value=hoje().slice(0,7);renderAno();renderCal()}
+function copiar(m){const t=D.fech.find(f=>f.mes===m).texto;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiado')).catch(()=>prompt('Copie o resumo:',t))}
+function excluirFech(m){if(confirm('Excluir esse fechamento? (as apostas não são apagadas)')){D.fech=D.fech.filter(f=>f.mes!==m);salvar();render()}}
+function renderAno(){const a=$('anoSel').value,T={l:0,d:0,s:0};
+ const rows=D.casas.map(c=>{const l=D.bets.filter(b=>b.casa===c.id&&resolvida(b)&&dataRef(b).startsWith(a)).reduce((s,b)=>s+lucro(b),0);
+  const ms=D.movs.filter(m=>m.casa===c.id&&m.data.startsWith(a)),d=sumV(ms.filter(m=>m.tipo==='dep')),s=sumV(ms.filter(m=>m.tipo==='saq'));
+  T.l+=l;T.d+=d;T.s+=s;return`<tr><td>${esc(c.nome)}</td><td class="${cls(l)}">${brl(l)}</td><td>${brl(d)}</td><td>${brl(s)}</td></tr>`}).join('');
+ $('anoTab').innerHTML=`<table><tr><th>Casa</th><th>Lucro</th><th>Depósitos</th><th>Saques</th></tr>${rows}<tr><th>Total</th><th class="${cls(T.l)}">${brl(T.l)}</th><th>${brl(T.d)}</th><th>${brl(T.s)}</th></tr></table><p class="mu">Apoio para o Imposto de Renda. Confirme as regras com um contador.</p>`}
+function renderCal(){const m=$('calMes').value||hoje().slice(0,7),[a,mm]=m.split('-').map(Number);
+ const dias=new Date(a,mm,0).getDate(),ini=new Date(a,mm-1,1).getDay(),pd={};
+ D.bets.filter(b=>resolvida(b)&&dataRef(b).startsWith(m)).forEach(b=>{const d=+dataRef(b).slice(8);pd[d]=(pd[d]||0)+lucro(b)});
+ let h=DIAS.map(d=>`<div class="mu" style="background:none;min-height:0">${d}</div>`).join('')+'<div style="background:none"></div>'.repeat(ini);
+ for(let d=1;d<=dias;d++){const v=pd[d];h+=`<div style="${v>0?'background:rgba(212,255,58,.18)':v<0?'background:rgba(255,90,90,.2)':''}"><b>${d}</b><br>${v==null?'':`<span class="${cls(v)}">${Math.round(v)}</span>`}</div>`}
+ $('cal').innerHTML=h;const t=Object.values(pd).reduce((s,v)=>s+v,0);
+ $('calTot').innerHTML=`Total do mês: <b class="${cls(t)}">${brl(t)}</b> · Dias verdes: ${Object.values(pd).filter(v=>v>0).length} · Dias vermelhos: ${Object.values(pd).filter(v=>v<0).length}`}
+
+/* ---------- ajustes ---------- */
+function renderConfig(){$('cLim').value=D.cfg.limDep||'';$('cEsp').value=D.cfg.fav.esportes;$('cComp').value=D.cfg.fav.comps;$('cMerc').value=D.cfg.fav.mercados;
+ $('ultBk').textContent=D.cfg.ultBackup?'Último backup: '+new Date(D.cfg.ultBackup).toLocaleString('pt-BR'):'Nenhum backup feito ainda.'}
+function salvarCfg(){D.cfg.limDep=pn($('cLim').value);D.cfg.fav={esportes:$('cEsp').value,comps:$('cComp').value,mercados:$('cMerc').value};salvar();render();toast('Salvo')}
+function salvarPin(){const v=$('cPin').value.trim();D.cfg.pin=v?hash(v):'';$('cPin').value='';salvar();toast(v?'PIN ativado':'PIN desativado')}
+function desbloquear(){if(hash($('pinIn').value.trim())===D.cfg.pin){$('lock').hidden=true;$('pinIn').value=''}else $('pinErr').textContent='PIN incorreto.'}
+function exportar(){D.cfg.ultBackup=new Date().toISOString();salvar();baixar(`backup-apostas-${hoje()}.json`,JSON.stringify(D),'application/json');render()}
+function exportarCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',br=n=>String(n).replace('.',',');
+ const h=['data','resolvida','casa','tipo','jogos','horarios','times','mercados','odd','stake','status','lucro','freebet','ao_vivo'];
+ const l=D.bets.map(b=>[b.data,b.dataRes,casaNome(b.casa),b.tipo,b.sels.map(s=>s.evento).join(' | '),b.sels.map(s=>s.dh).join(' | '),b.sels.map(s=>s.time).join(' | '),b.sels.map(s=>s.mercado).join(' | '),
+  br(b.odd),br(b.stake),ST[b.status],br(lucro(b).toFixed(2)),b.freebet?'sim':'não',b.vivo?'sim':'não'].map(q).join(';'));
+ baixar(`apostas-${hoje()}.csv`,'\ufeff'+[h.join(';'),...l].join('\n'),'text/csv')}
+function importar(inp){const f=inp.files[0];if(!f)return;
+ f.text().then(t=>{const d=JSON.parse(t);if(!d.bets||!d.casas)throw 0;
+  if(confirm('Isso vai SUBSTITUIR todos os dados atuais pelos do backup. Continuar?')){D=normaliza(d);salvar();render();toast('Backup restaurado')}})
+ .catch(()=>alert('Arquivo de backup inválido.'));inp.value=''}
+function apagarTudo(){if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Isso não pode ser desfeito sem backup.')){localStorage.removeItem(K);location.reload()}}
+
+/* ---------- início do app ---------- */
+(function init(){
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>aba(b.dataset.t));
+ ['input','change'].forEach(ev=>$('t-stats').addEventListener(ev,renderAnalise));
+ $('fStatus').innerHTML=Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+ $('fMes').value=mesAnterior();$('calMes').value=hoje().slice(0,7);
+ limparForm();if(D.cfg.pin)$('lock').hidden=false;render();
+ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
